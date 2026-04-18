@@ -32,7 +32,11 @@ export async function adminLogin(email: string, password: string) {
 
 // Products
 export async function getAdminProducts(params?: Record<string, string | number>) {
-  const res = await api.get('/products', { params });
+  const res = await api.get('/products/admin/list', { params });
+  return res.data;
+}
+export async function getProductById(id: string) {
+  const res = await api.get(`/products/admin/${id}`);
   return res.data;
 }
 export async function createProduct(data: FormData | Record<string, unknown>) {
