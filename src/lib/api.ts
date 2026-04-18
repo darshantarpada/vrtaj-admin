@@ -122,6 +122,5 @@ export async function uploadImages(files: FileList) {
 
 export function getImageUrl(path: string): string {
   if (!path) return '/placeholder.jpg';
-  if (path.startsWith('http')) return path;
-  return `${API_URL.replace('/api', '')}${path}`;
+  return path;
 }
